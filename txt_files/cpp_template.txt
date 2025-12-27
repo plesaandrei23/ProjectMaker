@@ -1,0 +1,11 @@
+#include <iostream>
+using namespace std;
+
+int main(){
+	cout << "Program works!!!"<<endl;	
+	return 0;
+}
+
+//To run cpp program in terminal use comand bellow
+//g++ -o runProgram program-name
+//./runProgram

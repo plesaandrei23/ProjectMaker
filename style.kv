@@ -1,0 +1,368 @@
+#:import utils kivy.utils
+
+<LanguageOption@ToggleButton>:
+    group: 'lang'
+    background_normal: ''
+    background_down: ''
+    background_color: 0, 0, 0, 0
+    canvas.before:
+        Color:
+            rgba: utils.get_color_from_hex('#00FF99') if self.state == 'down' else utils.get_color_from_hex('#2C2C2C')
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [10]
+        Color:
+            rgba: utils.get_color_from_hex('#00FF99') if self.state == 'normal' else (0,0,0,0)
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, 10)
+            width: 1.2
+    
+    color: utils.get_color_from_hex('#121212') if self.state == 'down' else utils.get_color_from_hex('#E0E0E0')
+    bold: True
+    font_size: '16sp'
+
+<MainScreen>:
+    canvas.before:
+        Color:
+            rgba: utils.get_color_from_hex('#1E1E1E')  # VS Code Dark
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 50
+        spacing: 30
+
+        Label:
+            text: "Project Maker"
+            font_size: '48sp'
+            bold: True
+            color: utils.get_color_from_hex('#00FF99')
+            size_hint_y: None
+            height: 80
+
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: 120
+            spacing: 15
+
+            Label:
+                text: "PROJECT NAME"
+                font_size: '14sp'
+                bold: True
+                color: utils.get_color_from_hex('#888888')
+                text_size: root.width - 100, None
+                halign: 'left'
+                size_hint_y: None
+                height: 20
+
+            TextInput:
+                id: projectNameId
+                multiline: False
+                font_size: '28sp'
+                padding: [25, 25] # Vertically centered
+                background_normal: ''
+                background_active: ''
+                background_color: utils.get_color_from_hex('#3C3C3C')
+                foreground_color: utils.get_color_from_hex('#FFFFFF')
+                cursor_color: utils.get_color_from_hex('#00FF99')
+                size_hint_y: None
+                height: 90
+                hint_text: "e.g., MyAwesomeProject"
+                hint_text_color: utils.get_color_from_hex('#666666')
+                
+        BoxLayout:
+            orientation: "vertical"
+            spacing: 15
+            
+            Label:
+                text: "LANGUAGE / FRAMEWORK"
+                font_size: '14sp'
+                bold: True
+                color: utils.get_color_from_hex('#888888')
+                text_size: root.width - 100, None
+                halign: 'left'
+                size_hint_y: None
+                height: 20
+
+            GridLayout:
+                cols: 2
+                spacing: 20
+                
+                LanguageOption:
+                    text: "Python"
+                    on_state: root.set_language('python', self.state == 'down')
+                
+                LanguageOption:
+                    text: "Python Kivy"
+                    on_state: root.set_language('python_kivy', self.state == 'down')
+                
+                LanguageOption:
+                    text: "Python Tkinter"
+                    on_state: root.set_language('python_tkinter', self.state == 'down')
+                
+                LanguageOption:
+                    text: "C++"
+                    on_state: root.set_language('cpp', self.state == 'down')
+                
+                LanguageOption:
+                    text: "HTML/CSS/JS"
+                    on_state: root.set_language('html', self.state == 'down')
+                
+                LanguageOption:
+                    text: "Java"
+                    on_state: root.set_language('java', self.state == 'down')
+
+        Label:
+            id: errorLabel
+            text: ""
+            color: utils.get_color_from_hex('#FF5252')
+            size_hint_y: None
+            height: 30
+
+        Button:
+            text: "CREATE PROJECT"
+            background_normal: ''
+            background_color: utils.get_color_from_hex('#00FF99')
+            color: utils.get_color_from_hex('#121212')
+            bold: True
+            font_size: '26sp'
+            size_hint_y: None
+            height: 80
+            on_release: root.create_project()
+
+            canvas.before:
+                Color:
+                    rgba: self.background_color
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [25]
+
+        Button:
+            text: "Settings"
+            size_hint: (None, None)
+            size: (100, 40)
+            pos_hint: {'center_x': 0.5}
+            background_normal: ''
+            background_color: 0, 0, 0, 0
+            color: utils.get_color_from_hex('#888888')
+            on_release: root.manager.current = 'settings'
+
+<SettingsInput@TextInput>:
+    multiline: False
+    background_normal: ''
+    background_active: ''
+    background_color: utils.get_color_from_hex('#3C3C3C')
+    foreground_color: utils.get_color_from_hex('#FFFFFF')
+    padding: [20, 20]
+    font_size: '18sp'
+    size_hint_y: None
+    height: 70
+
+<SettingsScreen>:
+    canvas.before:
+        Color:
+            rgba: utils.get_color_from_hex('#1E1E1E')
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 40
+        spacing: 15
+
+        Label:
+            text: "Configuration"
+            font_size: '32sp'
+            bold: True
+            color: utils.get_color_from_hex('#CCCCCC')
+            size_hint_y: None
+            height: 60
+
+        ScrollView:
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 20
+                padding: [0, 20]
+
+                Label:
+                    text: "Python Path"
+                    halign: 'left'
+                    color: utils.get_color_from_hex('#888888')
+                    text_size: root.width - 80, None
+                    size_hint_y: None
+                    height: 20
+                SettingsInput:
+                    id: pythonPathField
+
+                Label:
+                    text: "Python Kivy Path"
+                    halign: 'left'
+                    color: utils.get_color_from_hex('#888888')
+                    text_size: root.width - 80, None
+                    size_hint_y: None
+                    height: 20
+                SettingsInput:
+                    id: pythonKivyPathField
+
+                Label:
+                    text: "Python Tkinter Path"
+                    halign: 'left'
+                    color: utils.get_color_from_hex('#888888')
+                    text_size: root.width - 80, None
+                    size_hint_y: None
+                    height: 20
+                SettingsInput:
+                    id: pythonTkinterPathField
+
+                Label:
+                    text: "C++ Path"
+                    halign: 'left'
+                    color: utils.get_color_from_hex('#888888')
+                    text_size: root.width - 80, None
+                    size_hint_y: None
+                    height: 20
+                SettingsInput:
+                    id: cppPathField
+
+                Label:
+                    text: "HTML Path"
+                    halign: 'left'
+                    color: utils.get_color_from_hex('#888888')
+                    text_size: root.width - 80, None
+                    size_hint_y: None
+                    height: 20
+                SettingsInput:
+                    id: htmlPathField
+
+                Label:
+                    text: "Java Path"
+                    halign: 'left'
+                    color: utils.get_color_from_hex('#888888')
+                    text_size: root.width - 80, None
+                    size_hint_y: None
+                    height: 20
+                SettingsInput:
+                    id: javaPathField
+
+        Label:
+            id: settingErrorLabel
+            text: ""
+            color: utils.get_color_from_hex('#FF5252')
+            size_hint_y: None
+            height: 30
+
+        BoxLayout:
+            size_hint_y: None
+            height: 60
+            spacing: 20
+            
+            Button:
+                text: "Cancel"
+                background_normal: ''
+                background_color: 0, 0, 0, 0
+                color: utils.get_color_from_hex('#888888')
+                on_release: root.manager.current = 'main'
+
+            Button:
+                text: "Save Configuration"
+                background_normal: ''
+                background_color: utils.get_color_from_hex('#00FF99')
+                color: utils.get_color_from_hex('#121212')
+                bold: True
+                on_release: root.apply_changes()
+                canvas.before:
+                    Color:
+                        rgba: self.background_color
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [15]
+
+<FinishedScreen>:
+    canvas.before:
+        Color:
+            rgba: utils.get_color_from_hex('#1E1E1E')
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 60
+        spacing: 30
+
+        Image:
+            source: '' # Could add an icon here if we had one
+            size_hint_y: None
+            height: 10
+            
+        Label:
+            text: "Project Ready!"
+            font_size: '40sp'
+            bold: True
+            color: utils.get_color_from_hex('#00FF99')
+            size_hint_y: None
+            height: 60
+
+        Label:
+            id: project_path_label
+            text: "Path: ..."
+            color: utils.get_color_from_hex('#888888')
+            text_size: root.width - 120, None
+            halign: 'center'
+            valign: 'top'
+
+        Widget: 
+            size_hint_y: 1
+
+        Button:
+            text: "Open in VS Code"
+            size_hint_y: None
+            height: 60
+            background_normal: ''
+            background_color: utils.get_color_from_hex('#007ACC')
+            color: utils.get_color_from_hex('#FFFFFF')
+            bold: True
+            font_size: '18sp'
+            on_release: root.open_vscode()
+            canvas.before:
+                Color:
+                    rgba: self.background_color
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15]
+
+        Button:
+            text: "Create Another Project"
+            size_hint_y: None
+            height: 60
+            background_normal: ''
+            background_color: utils.get_color_from_hex('#3C3C3C')
+            color: utils.get_color_from_hex('#00FF99')
+            font_size: '18sp'
+            on_release: root.manager.current = "main"
+            canvas.before:
+                Color:
+                    rgba: self.background_color
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15]
+
+        Button:
+            text: "Exit Application"
+            size_hint_y: None
+            height: 60
+            background_normal: ''
+            background_color: 0, 0, 0, 0
+            color: utils.get_color_from_hex('#FF5252')
+            on_release: app.stop()

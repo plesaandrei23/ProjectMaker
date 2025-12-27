@@ -1,0 +1,7 @@
+<MyLayout>
+	BoxLayout:
+		orientation : "vertical"
+
+		padding: 50
+		spacing: 20
+		size: root.width, root.height
